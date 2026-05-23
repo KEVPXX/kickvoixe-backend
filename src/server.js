@@ -1,5 +1,11 @@
 require('dotenv').config();
 
+// Force Node.js to use Google DNS for SRV lookups
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
+
+
+
 const http = require('http');
 const express = require('express');
 const cors = require('cors');
@@ -163,3 +169,4 @@ const startServer = async () => {
 startServer();
 
 module.exports = app;
+
